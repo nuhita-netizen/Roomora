@@ -1,0 +1,80 @@
+ADDITIONAL FEATURE TO WORK ON 
+
+          YOUR AI ROOM
+
+     [ Generated Image ]
+
+Theme:
+[ Modern Indian ▼ ]
+
+Budget:
+₹1,00,000
+
+Change:
+☐ Sofa
+☐ Bed
+☐ Curtains
+☐ Lighting
+☐ Wall colour
+☐ Rug
+
+[ Regenerate Design ]
+
+        ↓
+
+[ Find These Products ]
+
+──────────────────────────────────────────────────
+IMAGE STORAGE & VERSIONING WORKFLOW
+──────────────────────────────────────────────────
+original room 
+      |
+AI generated room
+      |
+Version 1
+"Modern Indian living room with beige sofa"
+     │
+     │ User: "Change the sofa to dark brown"
+     ▼
+Version 2
+"Same design + dark brown sofa"
+     │
+     │ User: "Add a wooden coffee table"
+     ▼
+Version 3
+"Same design + dark brown sofa + wooden coffee table"
+
+──────────────────────────────────────────────────
+MODIFY DESIGN OPTION (Visual Workflow)
+──────────────────────────────────────────────────
+┌─────────────────────────────┐
+│       ORIGINAL ROOM         │
+│        📷 Image             │
+└──────────────┬──────────────┘
+               ↓
+┌─────────────────────────────┐
+│         VERSION 1           │
+│      AI Initial Design      │
+│                             │
+│  Modern Indian Theme        │
+│  Budget: ₹80,000            │
+└──────────────┬──────────────┘
+               ↓
+       User says:
+ "Change sofa to L-shaped"
+               ↓
+┌─────────────────────────────┐
+│         VERSION 2           │
+│                             │
+│  Same room + L-shaped sofa  │
+└──────────────┬──────────────┘
+               ↓
+       User says:
+       example 
+ "Add warm lighting"
+               ↓
+┌─────────────────────────────┐
+│         VERSION 3           │
+│                             │
+│ Same room + sofa + lighting │
+└─────────────────────────────┘

@@ -1,0 +1,81 @@
+PREDDICTED TECH STACK
+
+┌──────────────────────────────────────────────┐
+│                  FRONTEND                    │
+│ React + Vite + Tailwind CSS                  │
+│ PWA / later React Native or Flutter          │
+└──────────────────────┬───────────────────────┘
+                       │
+                       ▼
+┌──────────────────────────────────────────────┐
+│                  BACKEND                     │
+│ Node.js + Express + Socket.IO                │
+│ Authentication + workflow orchestration      │
+└──────────────────────┬───────────────────────┘
+                       │
+             ┌─────────┴─────────┐
+             ▼                   ▼
+┌─────────────────────┐  ┌─────────────────────┐
+│   AI / ML SERVICE   │  │  PRODUCT / VENDOR    │
+│                     │  │       ENGINE         │
+│ Python + FastAPI    │  │ PostgreSQL           │
+│ YOLO                │  │ pgvector             │
+│ Segmentation        │  │ RAG                  │
+│ Image Generation    │  │ Vendor APIs          │
+└─────────────────────┘  └─────────────────────┘
+             │                   │
+             └─────────┬─────────┘
+                       ▼
+             ┌─────────────────────┐
+             │      STORAGE        │
+             │ Cloudinary / S3     │
+             └─────────────────────┘
+
+──────────────────────────────────────────────────
+DATABASE SCHEMA (PostgreSQL)
+──────────────────────────────────────────────────
+Required Tables:
+1. Users
+2. Rooms
+3. Upload Images
+4. Furniture
+5. Products
+6. Vendors
+7. Prices
+8. Locations
+9. Designs
+
+──────────────────────────────────────────────────
+RAG SYSTEM WORKFLOW (pgvector)
+──────────────────────────────────────────────────
+Product description
+       ↓
+Gemini Embedding
+       ↓
+pgvector
+       ↓
+Gives RAG SYSTEM
+
+
+| Layer            | Technology                              |
+| ---------------- | --------------------------------------- |
+| Frontend         | React + Vite                            |
+| Styling          | Tailwind CSS                            |
+| Mobile           | React Native / Flutter                  |
+| Backend          | Node.js + Express                       |
+| Real-time        | Socket.IO                               |
+| AI backend       | Python + FastAPI                        |
+| Object detection | YOLO                                    |
+| Segmentation     | SAM-type model                          |
+| Depth            | Depth estimation model                  |
+| LLM              | Hosted LLM API                          |
+| Image editing    | Hosted image-generation/editing API     |
+| Database         | PostgreSQL                              |
+| Vector search    | pgvector                                |
+| RAG              | LangChain/LlamaIndex or custom pipeline |
+| Storage          | Cloudinary / S3                         |
+| Auth             | Firebase / Supabase                     |
+| Maps             | Google Maps/Mapbox-type API             |
+| Deployment       | Vercel + Render/Railway/AWS             |
+| Containers       | Docker                                  |
+| Version control  | Git + GitHub                            |

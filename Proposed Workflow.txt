@@ -1,0 +1,140 @@
+Proposed Workflow -
+                ┌──────────────────────────┐
+                │       USER / CLIENT      │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │  CAPTURE / UPLOAD ROOM   │
+                │  📷 Camera / Image       │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+             ┌───────────────────────────────┐
+             │     ROOM ANALYSIS AI          │
+             │                               │
+             │ • Room dimensions             │
+             │ • Walls / floor / ceiling     │
+             │ • Doors & windows              │
+             │ • Existing furniture           │
+             │ • Furniture position           │
+             │ • Empty usable spaces          │
+             └──────────────┬────────────────┘
+                            │
+                            ▼
+             ┌───────────────────────────────┐
+             │       USER REQUIREMENTS       │
+             │                               │
+             │ Theme / Style                 │
+             │ • Modern                     │
+             │ • Minimalist                 │
+             │ • Traditional Indian         │
+             │ • Contemporary               │
+             │ • Luxury                     │
+             │ • etc.                       │
+             │                               │
+             │ Room purpose                  │
+             │ Preferred colours             │
+             │ Furniture required            │
+             └──────────────┬────────────────┘
+                            │
+                            ▼
+             ┌───────────────────────────────┐
+             │            BUDGET             │
+             │                               │
+             │ ₹25K – ₹50K                  │
+             │ ₹50K – ₹1L                   │
+             │ ₹1L – ₹2L                    │
+             │ Custom Budget                 │
+             └──────────────┬────────────────┘
+                            │
+                            ▼
+       ┌──────────────────────────────────────────┐
+       │         AI INTERIOR DESIGN ENGINE                                                   │
+       │                                          │
+       │ Existing Room + Theme + Budget           │
+       │                ↓                         │
+       │ AI generates furniture & decor           │
+       │ while preserving the actual room         │
+       └────────────────────┬─────────────────────┘
+                            │
+                            ▼
+       ┌──────────────────────────────────────────┐
+       │          🖼️ AI REDESIGNED ROOM           │
+       │                                          │
+       │ Original room → AI-edited realistic room │
+       │                                          │
+       │ • Sofa / bed / table                    │
+       │ • Wardrobe                              │
+       │ • Lighting                              │
+       │ • Curtains                              │
+       │ • Rugs                                  │
+       │ • Wall decor                            │
+       │ • Plants                                │
+       │ • Indian design elements                │
+       └────────────────────┬─────────────────────┘
+                            │
+                            ▼
+       ┌──────────────────────────────────────────┐
+       │       FURNITURE IDENTIFICATION           │
+       │                                          │
+       │ AI identifies every recommended item     │
+       │                                          │
+       │ Sofa → ₹XX,XXX                           │
+       │ Coffee Table → ₹X,XXX                    │
+       │ Rug → ₹X,XXX                             │
+       │ Lighting → ₹X,XXX                        │
+       └────────────────────┬─────────────────────┘
+                            │
+                            ▼
+       ┌──────────────────────────────────────────┐
+       │       🇮🇳 INDIAN VENDOR MATCHING         │
+       │                                          │
+       │ Match furniture with Indian vendors      │
+       │ based on:                                │
+       │                                          │
+       │ • Budget                                 │
+       │ • Product type                           │
+       │ • Style                                  │
+       │ • Location / delivery                    │
+       │ • Availability                           │
+       │ • Price                                  │
+       └────────────────────┬─────────────────────┘
+                            │
+                            ▼
+       ┌──────────────────────────────────────────┐
+       │             FINAL RESULTS                │
+       │                                          │
+       │ 🏠 Redesigned Room                      │
+       │                                          │
+       │ 🛋️ Furniture List                       │
+       │                                          │
+       │ 💰 Total Estimated Cost                 │
+       │                                          │
+       │ 🏪 Indian Vendor Options                │
+       │                                          │
+       │ 🔗 Product / Shop Links                 │
+       └──────────────────────────────────────────┘
+
+Understand existing room → identify objects → preserve architecture → remove/modify selected furniture → generate appropriate furniture → realistically place it in the same perspective.
+
+
+>> Indian Vendor System
+
+AI Recommended Item
+        ↓
+Furniture Category
+        ↓
+Style
+        ↓
+Required Size
+        ↓
+Budget Allocation
+        ↓
+Indian Product Search
+        ↓
+Vendor Matching
+        ↓
+Price + Availability + Delivery
+
+

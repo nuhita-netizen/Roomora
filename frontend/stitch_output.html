@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lunar Oasis - Luxury Real Estate</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f8fafc',
+              500: '#3b82f6',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    /* Glassmorphism custom styles */
+    .glass-panel-light {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+    }
+    .dark .glass-panel-light {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    }
+    
+    .glass-card-light {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+    }
+    .dark .glass-card-light {
+      background: rgba(20, 26, 40, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-filter-pill {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .dark .glass-filter-pill {
+      background: rgba(30, 41, 59, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Ambient glow & smooth theme transitions */
+    * {
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.25s ease, box-shadow 0.35s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full relative overflow-x-hidden font-sans select-none flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-slate-900">
+<!-- Desktop Wallpaper Outer Background (Misty Mountains) -->
+<div class="fixed inset-0 z-0">
+<img alt="Scenic Mountain Landscape Wallpaper" class="w-full h-full object-cover object-center filter brightness-[0.9] dark:brightness-[0.55] scale-105 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_gFNrN9A8gN2YtSbtILm7ohSo72OryXeZ9unYZ8IBEIWsp5vpNfGJBYZLPIDzmilETjunYToKVd-i7hKlT2vira7T8bkjxzPgI6fD7eKQTeTZ2ZyRa0wCcWcXXoh9glOUXc6tqMkNCP-abXffeAxKIh1Lgy2ZZ-Qe_POva2_NevvLH3mky-qrZvSGZ-2T6wA7e5pLk50m-KEhoxMJ-JrpWD9r1gU9Mv8XWTcmzUqV6xHJismZ09D2gvBSz325KcTseEwzMXuSIfo"/>
+<!-- Atmospheric gradient overlays -->
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/40 mix-blend-multiply pointer-events-none"></div>
+<div class="absolute inset-0 backdrop-blur-[2px] pointer-events-none"></div>
+</div>
+<!-- Main Floating App Window Container -->
+<main class="relative z-10 w-full max-w-[1460px] h-[92vh] min-h-[760px] max-h-[960px] rounded-[38px] glass-panel-light shadow-2xl flex overflow-hidden ring-1 ring-white/40 dark:ring-white/10 transition-all duration-500">
+<!-- SLEEK VERTICAL SIDEBAR -->
+<aside class="w-[84px] sm:w-[94px] h-full flex flex-col items-center justify-between py-7 px-3 border-r border-white/40 dark:border-white/10 bg-white/40 dark:bg-slate-950/50 backdrop-blur-xl z-30 shrink-0">
+<!-- Top: Brand Symbol & Primary Nav -->
+<div class="flex flex-col items-center gap-7 w-full">
+<!-- Logo Badge -->
+<a class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-900 to-slate-700 dark:from-white dark:to-slate-200 text-white dark:text-slate-900 flex items-center justify-center font-bold text-xl shadow-lg shadow-black/10 hover:scale-105 transition-transform" href="#" title="Aesthetic Home">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24">
+<path d="M12 2.75L2 11.25V21.25C2 21.6642 2.33579 22 2.75 22H8.5V15.5C8.5 15.2239 8.72386 15 9 15H15C15.2761 15 15.5 15.2239 15.5 15.5V22H21.25C21.6642 22 22 21.6642 22 21.25V11.25L12 2.75Z"></path>
+</svg>
+</a>
+<!-- Divider -->
+<div class="w-8 h-px bg-slate-300/60 dark:bg-slate-700/60"></div>
+<!-- Navigation Icons Stack -->
+<nav class="flex flex-col items-center gap-3 w-full">
+<!-- Home (Active) -->
+<button class="relative w-12 h-12 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shadow-md group transition-all" title="Discover">
+<i class="fa-solid fa-compass text-lg"></i>
+<span class="absolute left-[70px] bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Explore</span>
+</button>
+<!-- Search -->
+<button class="relative w-12 h-12 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 flex items-center justify-center transition-all group" title="Search Properties">
+<i class="fa-solid fa-magnifying-glass text-lg"></i>
+<span class="absolute left-[70px] bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Search</span>
+</button>
+<!-- Grid / Catalog -->
+<button class="relative w-12 h-12 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 flex items-center justify-center transition-all group" title="Collections">
+<i class="fa-solid fa-shapes text-lg"></i>
+<span class="absolute left-[70px] bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Collections</span>
+</button>
+<!-- Chat / Messages -->
+<button class="relative w-12 h-12 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 flex items-center justify-center transition-all group" title="Concierge Chat">
+<i class="fa-regular fa-message text-lg"></i>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
+<span class="absolute left-[70px] bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Advisor</span>
+</button>
+<!-- Notifications -->
+<button class="relative w-12 h-12 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 flex items-center justify-center transition-all group" title="Alerts">
+<i class="fa-regular fa-bell text-lg"></i>
+<span class="absolute left-[70px] bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Alerts</span>
+</button>
+</nav>
+</div>
+<!-- Bottom: Theme Switcher, Settings & Profile -->
+<div class="flex flex-col items-center gap-4 w-full">
+<!-- Interactive Theme Toggle Button -->
+<button class="relative w-12 h-12 rounded-2xl bg-white/70 dark:bg-slate-800/90 text-amber-500 dark:text-amber-300 hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center shadow-sm border border-slate-200/50 dark:border-slate-700 transition-all duration-300 group" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Light / Dark Mode">
+<!-- Sun Icon (shown in dark mode) -->
+<i class="fa-solid fa-sun text-lg hidden dark:block"></i>
+<!-- Moon Icon (shown in light mode) -->
+<i class="fa-solid fa-moon text-lg block dark:hidden text-slate-700"></i>
+<span class="absolute left-[70px] bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Switch Theme</span>
+</button>
+<!-- Settings -->
+<button class="relative w-12 h-12 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 flex items-center justify-center transition-all group" title="Preferences">
+<i class="fa-solid fa-gear text-lg"></i>
+<span class="absolute left-[70px] bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Settings</span>
+</button>
+<!-- Profile Avatar with Online Ring -->
+<div class="relative group cursor-pointer pt-1">
+<div class="w-12 h-12 rounded-2xl overflow-hidden ring-2 ring-white/80 dark:ring-slate-700 shadow-md">
+<img alt="Elena Vance" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+<span class="absolute left-[70px] bottom-2 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 pointer-events-none transition-all shadow-md z-50 whitespace-nowrap font-medium">Elena V.</span>
+</div>
+</div>
+</aside>
+<!-- MAIN INTERACTIVE CANVAS AREA -->
+<div class="relative flex-1 h-full flex flex-col overflow-hidden">
+<!-- IMMERSIVE VILLA HERO IMAGE BACKGROUND -->
+<div class="absolute inset-0 z-0">
+<img alt="Lunar Oasis Villa Modern Curved Architecture" class="w-full h-full object-cover object-center filter brightness-[1.02] dark:brightness-[0.88] contrast-[1.03] scale-[1.01] transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFV5dCSx2HVBM_cWJWpw8XPcq0MByYUtqSXeiGpkm_CkjDCqo7BA3fqdgBoo4o9EDhFa9_GDhwqYjkpzrNXKiF7sOp7o62J-dB4B240t_v-WpemnLmSKS2VvmTJxOn8bUnR-3WHom7V2Jp2TgJN24ysDGXqx-gA9iB1jfOu_rRTYPh_2jkfuG612E_BI7kvfm7ZhTHBHk-4gtYNGDd5dnaBygvkfNkP0W_WmduwIeA1EytK5tloSVdBG3Oc7ASCeEM-CU2uSn4Dso"/>
+<!-- Subtle gradient vignette inside container for perfect text contrast -->
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20 pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-950/30 via-transparent to-slate-950/30 pointer-events-none"></div>
+</div>
+<!-- TOP NAVIGATION & FILTER BAR -->
+<header class="relative z-20 w-full pt-6 px-6 sm:px-10 flex flex-wrap items-center justify-between gap-4">
+<!-- Search & Filter Badges Bar -->
+<div class="glass-panel-light rounded-full px-3 py-2 flex items-center gap-1.5 sm:gap-2 shadow-lg max-w-full overflow-x-auto">
+<!-- Filter 1: Location -->
+<div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full hover:bg-white/40 dark:hover:bg-white/5 cursor-pointer transition-all">
+<span class="w-8 h-8 rounded-full bg-blue-500/10 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs">
+<i class="fa-solid fa-location-dot"></i>
+</span>
+<div class="text-left leading-tight pr-1">
+<span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">Location</span>
+<span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-white flex items-center gap-1">
+                Arizona, US <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+</span>
+</div>
+</div>
+<div class="h-6 w-px bg-slate-300/60 dark:bg-slate-700/60"></div>
+<!-- Filter 2: Property Type -->
+<div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full hover:bg-white/40 dark:hover:bg-white/5 cursor-pointer transition-all">
+<span class="w-8 h-8 rounded-full bg-amber-500/10 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs">
+<i class="fa-solid fa-house-chimney-window"></i>
+</span>
+<div class="text-left leading-tight pr-1">
+<span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">Property Type</span>
+<span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-white flex items-center gap-1">
+                Villa Estate <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+</span>
+</div>
+</div>
+<div class="h-6 w-px bg-slate-300/60 dark:bg-slate-700/60 hidden md:block"></div>
+<!-- Filter 3: Max Price -->
+<div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full hover:bg-white/40 dark:hover:bg-white/5 cursor-pointer transition-all">
+<span class="w-8 h-8 rounded-full bg-emerald-500/10 dark:bg-emerald-400/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs">
+<i class="fa-solid fa-tag"></i>
+</span>
+<div class="text-left leading-tight pr-1">
+<span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">Max Price</span>
+<span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-white flex items-center gap-1">
+                $300,000 <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+</span>
+</div>
+</div>
+<!-- Quick Action Search Button -->
+<button class="ml-1 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center hover:scale-105 shadow-md transition-transform shrink-0" title="Apply Filters">
+<i class="fa-solid fa-sliders text-xs"></i>
+</button>
+</div>
+<!-- RIGHT: BUY / RENT TOGGLE SWITCH & ACTION -->
+<div class="flex items-center gap-3">
+<!-- Buy / Rent Pill Segmented Switch -->
+<div class="glass-panel-light p-1.5 rounded-full flex items-center gap-1 shadow-md">
+<button class="px-5 py-2 rounded-full text-xs font-bold transition-all duration-200 bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm" id="buyBtn" onclick="setMode('buy')">
+              Buy
+            </button>
+<button class="px-5 py-2 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all" id="rentBtn" onclick="setMode('rent')">
+              Rent
+            </button>
+</div>
+<!-- Secondary Action / Currency Pill -->
+<div class="hidden lg:flex glass-panel-light px-4 py-2.5 rounded-full text-xs font-bold text-slate-800 dark:text-white items-center gap-2 shadow-md cursor-pointer hover:bg-white/90">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            USD ($)
+          </div>
+</div>
+</header>
+<!-- CENTER TOP HEADLINE: "New Way Of Living" -->
+<div class="relative z-10 w-full flex flex-col items-center justify-center text-center mt-3 sm:mt-5 px-6 pointer-events-none">
+<span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-black/25 dark:bg-white/10 text-white backdrop-blur-md border border-white/20 mb-2">
+<i class="fa-solid fa-sparkles text-amber-300 text-[10px]"></i> Architectural Masterpiece
+        </span>
+<h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+          New Way Of Living
+        </h1>
+</div>
+<!-- SPACER TO PUSH OVERLAYS TO BOTTOM -->
+<div class="flex-1"></div>
+<!-- BOTTOM OVERLAY SECTION -->
+<div class="relative z-20 w-full px-6 sm:px-10 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+<!-- CARD 1: BOTTOM LEFT "Find The Perfect Place" Floating Card -->
+<div class="lg:col-span-6 xl:col-span-5">
+<div class="glass-card-light rounded-[32px] p-6 sm:p-7 shadow-2xl relative overflow-hidden group hover:translate-y-[-2px] transition-transform duration-300">
+<!-- Subtle gradient glow bar -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-rose-400 to-indigo-500"></div>
+<div class="flex items-center justify-between gap-4 mb-3">
+<span class="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 bg-blue-500/10 dark:bg-blue-400/15 px-3 py-1 rounded-full">
+                Featured Discovery
+              </span>
+<div class="flex items-center gap-1 text-amber-500 text-xs">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<span class="font-bold text-slate-800 dark:text-white ml-1">4.98</span>
+</div>
+</div>
+<!-- Title & Description -->
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+              Find The Perfect Place
+            </h2>
+<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 font-normal">
+              Experience signature desert sanctuaries with fluid organic contours, private infinity reflection pools, and curated high-desert luxury.
+            </p>
+<!-- Bottom Stats & Avatar Pile -->
+<div class="flex items-center justify-between pt-4 border-t border-slate-200/70 dark:border-slate-800/80">
+<!-- Avatar Pile + 10k+ Stat -->
+<div class="flex items-center gap-3">
+<div class="flex -space-x-3 overflow-hidden p-0.5">
+<img alt="Resident" class="inline-block h-9 w-9 rounded-full ring-2 ring-white dark:ring-slate-800 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<img alt="Resident" class="inline-block h-9 w-9 rounded-full ring-2 ring-white dark:ring-slate-800 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<img alt="Resident" class="inline-block h-9 w-9 rounded-full ring-2 ring-white dark:ring-slate-800 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="inline-flex items-center justify-center h-9 w-9 rounded-full ring-2 ring-white dark:ring-slate-800 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-bold">
+                    +48
+                  </div>
+</div>
+<div class="leading-tight">
+<div class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">10K+</div>
+<div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Verified Properties</div>
+</div>
+</div>
+<!-- Explore CTA Button -->
+<button class="flex items-center gap-2 pl-4 pr-3.5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs transition-all shadow-md group/btn">
+<span>Explore</span>
+<span class="w-5 h-5 rounded-full bg-white/20 dark:bg-slate-900/15 flex items-center justify-center text-[10px] group-hover/btn:translate-x-0.5 transition-transform">
+<i class="fa-solid fa-arrow-right"></i>
+</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MIDDLE SPACING -->
+<div class="hidden lg:block lg:col-span-1 xl:col-span-2"></div>
+<!-- CARD 2: BOTTOM RIGHT Property Details Glassmorphic Card -->
+<div class="lg:col-span-5 xl:col-span-5 relative">
+<div class="glass-card-light rounded-[32px] p-6 sm:p-7 shadow-2xl relative transition-transform duration-300 hover:translate-y-[-2px]">
+<!-- Header: Price & Actions (Like, Share, Bookmark) -->
+<div class="flex items-start justify-between gap-3 mb-3">
+<div>
+<span class="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">Listing Price</span>
+<div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  $285,000 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">/ estimated</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-full bg-white/80 dark:bg-slate-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-600 dark:text-slate-300 hover:text-rose-500 dark:hover:text-rose-400 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-center transition-all shadow-sm" title="Favorite">
+<i class="fa-regular fa-heart text-xs"></i>
+</button>
+<button class="w-9 h-9 rounded-full bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-center transition-all shadow-sm" title="Share Property">
+<i class="fa-solid fa-arrow-up-from-bracket text-xs"></i>
+</button>
+<button class="w-9 h-9 rounded-full bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-center transition-all shadow-sm" title="Save Bookmark">
+<i class="fa-regular fa-bookmark text-xs"></i>
+</button>
+</div>
+</div>
+<!-- Property Title & Location -->
+<div class="mb-3">
+<h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                Lunar Oasis Villa
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                  New
+                </span>
+</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-1">
+<i class="fa-solid fa-map-pin text-rose-500 text-xs"></i>
+                1874 Forest Haven Rd, Sedona, Arizona
+              </p>
+</div>
+<!-- Short architectural description -->
+<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mb-4 font-normal">
+              A sculpted concrete architectural sanctuary harmonizing with desert rock formations, illuminated by dusk golden hour tones.
+            </p>
+<!-- Specs Grid (695m², 3 Bedrooms, 2 Baths) -->
+<div class="grid grid-cols-3 gap-2 py-3 px-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/50 mb-4">
+<!-- Spec 1: Area -->
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-xl bg-white dark:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 text-xs shadow-xs">
+<i class="fa-solid fa-vector-square"></i>
+</div>
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400">Area</span>
+<span class="text-xs font-bold text-slate-800 dark:text-white">695 m²</span>
+</div>
+</div>
+<!-- Spec 2: Bedrooms -->
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-xl bg-white dark:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 text-xs shadow-xs">
+<i class="fa-solid fa-bed"></i>
+</div>
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400">Bedrooms</span>
+<span class="text-xs font-bold text-slate-800 dark:text-white">3 Beds</span>
+</div>
+</div>
+<!-- Spec 3: Baths -->
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-xl bg-white dark:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 text-xs shadow-xs">
+<i class="fa-solid fa-bath"></i>
+</div>
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400">Baths</span>
+<span class="text-xs font-bold text-slate-800 dark:text-white">2 Baths</span>
+</div>
+</div>
+</div>
+<!-- Action CTA: Book Tour & Inquire -->
+<div class="flex items-center gap-3">
+<button class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs transition-all shadow-md text-center">
+                Schedule Private Viewing
+              </button>
+<button class="px-4 py-2.5 rounded-xl bg-white/70 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs border border-slate-200/70 dark:border-slate-700/80 transition-all">
+                Virtual 3D
+              </button>
+</div>
+</div>
+<!-- FLOATING LOGO ICON 'u' NEAR BOTTOM RIGHT -->
+<div class="absolute -bottom-3 -right-3 z-30">
+<div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-white/60 dark:border-slate-700 flex items-center justify-center text-slate-900 dark:text-white font-serif font-black text-2xl hover:rotate-12 transition-transform cursor-pointer" title="Urban Luxe Signature">
+<span class="italic transform -translate-y-0.5">u</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Interactive JavaScript for Theme Toggle and Buy/Rent Mode -->
+<script>
+    // Theme toggle logic (Supports system preference or manual toggle)
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    // Default to dark or light based on preference or toggle
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // Buy / Rent Toggle
+    function setMode(mode) {
+      const buyBtn = document.getElementById('buyBtn');
+      const rentBtn = document.getElementById('rentBtn');
+      
+      if (mode === 'buy') {
+        buyBtn.className = "px-5 py-2 rounded-full text-xs font-bold transition-all duration-200 bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm";
+        rentBtn.className = "px-5 py-2 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all";
+      } else {
+        rentBtn.className = "px-5 py-2 rounded-full text-xs font-bold transition-all duration-200 bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm";
+        buyBtn.className = "px-5 py-2 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all";
+      }
+    }
+  </script>
+</body>
+</html>

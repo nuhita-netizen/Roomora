@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  /* Woodland Parchment Theme Palette */
+  --woodland-pine: #2E3E2E;
+  --woodland-pine-deep: #233023;
+  --woodland-pine-soft: #3D513C;
+  --woodland-moss: #5F734A;
+  --woodland-moss-hover: #4D5F3B;
+  --woodland-sage: #7A8E62;
+  --woodland-meadow: #D9E0CA;
+  --woodland-meadow-light: #E7ECD9;
+  --woodland-meadow-deep: #CAD5B7;
+  --woodland-parchment: #F6F0E1;
+  --woodland-oat: #ECE4D0;
+  --woodland-oat-hover: #E2D8BE;
+  --woodland-border: #D5CBB3;
+  --woodland-wood: #9C7148;
+  --woodland-wood-dark: #7E5936;
+  --woodland-gold: #D4A13E;
+  --woodland-ink: #363126;
+  --woodland-ink-soft: #5E5748;
+  --woodland-ink-muted: #7A725F;
+
+  /* Mapped Legacy Tokens */
+  --color-sand-50: #F6F0E1;
+  --color-sand-100: #ECE4D0;
+  --color-sand-200: #E2D8BE;
+  --color-terracotta: #5F734A;
+  --color-terracotta-dark: #4D5F3B;
+  --color-forest: #2E3E2E;
+  --color-gold: #D4A13E;
+  --color-alabaster: #D9E0CA;
+  --color-warm-white: #F6F0E1;
+  --color-warm-bone: #ECE4D0;
+  --color-caramel: #9C7148;
+  --color-sage: #6D8056;
+  --color-espresso: #363126;
+  --color-mortar: #D5CBB3;
+  --shadow-organic: 0 8px 26px -4px rgba(46, 62, 46, 0.09), 0 2px 8px -1px rgba(46, 62, 46, 0.05);
+  --shadow-organic-hover: 0 16px 36px -6px rgba(46, 62, 46, 0.14), 0 4px 12px -2px rgba(46, 62, 46, 0.07);
+}
+
+html,
+body {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--woodland-meadow);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(246, 240, 225, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 88% 8%, rgba(156, 178, 132, 0.35) 0%, transparent 48%),
+    linear-gradient(180deg, #E6EBD8 0%, #D9E0CA 45%, #CDD7BC 100%);
+  background-attachment: fixed;
+  color: var(--woodland-ink);
+}
+
+.woodland-canvas {
+  background-color: transparent;
+  color: var(--woodland-ink);
+}
+
+.font-editorial {
+  font-family: 'Fraunces', 'Lora', Georgia, serif;
+}
+
+.font-outfit {
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+/* Roomora Woodland Surfaces */
+.roomora-app {
+  background: transparent;
+  color: var(--woodland-ink);
+}
+
+.roomora-header {
+  background: var(--woodland-pine);
+  border-color: var(--woodland-pine-deep);
+  box-shadow: 0 6px 24px rgba(35, 48, 35, 0.18);
+}
+
+.roomora-mark {
+  background: linear-gradient(160deg, #AD7E52, #8B603A) !important;
+  border: 1.5px solid #C99D70 !important;
+  box-shadow: 0 4px 12px rgba(35, 48, 35, 0.3) !important;
+}
+
+.roomora-wordmark {
+  color: #F6F0E1 !important;
+  letter-spacing: 0.015em;
+}
+
+.roomora-card {
+  background: var(--woodland-parchment);
+  border-color: var(--woodland-border);
+  box-shadow: var(--shadow-organic);
+}
+
+.woodland-card {
+  background: var(--woodland-parchment);
+  border: 1px solid var(--woodland-border);
+  box-shadow: var(--shadow-organic);
+}
+
+.woodland-subcard {
+  background: var(--woodland-oat);
+  border: 1px solid #DCD2BA;
+}
+
+.woodland-plaque {
+  background: linear-gradient(180deg, #A97B4F 0%, #8E643D 100%);
+  border: 1.5px solid #C69B6E;
+  color: #FAF4E6;
+  box-shadow: inset 0 1px 0 rgba(255, 245, 224, 0.28), 0 3px 10px rgba(27, 38, 27, 0.25);
+}
+
+.bg-alabaster {
+  background-color: var(--woodland-meadow);
+}
+
+.bg-warm-bone {
+  background-color: var(--woodland-oat);
+}
+
+.border-mortar {
+  border-color: var(--woodland-border);
+}
+
+.text-espresso {
+  color: var(--woodland-ink);
+}
+
+.text-terracotta {
+  color: var(--woodland-moss);
+}
+
+.text-caramel {
+  color: var(--woodland-wood);
+}
+
+.text-sage {
+  color: var(--woodland-sage);
+}
+
+.organic-card {
+  background: var(--woodland-parchment);
+  border: 1px solid var(--woodland-border);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow-organic);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organic-card:hover {
+  box-shadow: var(--shadow-organic-hover);
+}
+
+/* Primary Woodland Moss Action Button */
+.btn-terracotta,
+.btn-woodland {
+  background: linear-gradient(180deg, #6A7F53 0%, #586B43 100%);
+  color: #FAF6EB;
+  border: 1px solid #4C5D39;
+  border-radius: 9999px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(58, 76, 44, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: all 0.2s ease;
+}
+
+.btn-terracotta:hover,
+.btn-woodland:hover {
+  background: linear-gradient(180deg, #5F734A 0%, #4A5B37 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(58, 76, 44, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-terracotta:disabled,
+.btn-woodland:disabled {
+  opacity: 0.6;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Secondary Oat Pill Button */
+.btn-sand,
+.btn-oat {
+  background-color: var(--woodland-oat);
+  color: var(--woodland-ink);
+  border: 1px solid #CFC3A7;
+  border-radius: 9999px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-sand:hover,
+.btn-oat:hover {
+  background-color: var(--woodland-oat-hover);
+  border-color: #B9AA89;
+}
+
+/* Glassmorphism Panels (Woodland Parchment) */
+.glass-panel {
+  background: rgba(246, 240, 225, 0.9);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid var(--woodland-border);
+}
+
+.glass-card {
+  background: rgba(246, 240, 225, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(213, 203, 179, 0.25);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(122, 142, 98, 0.5);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(95, 115, 74, 0.75);
+}
+
+/* Hotspot Pulse */
+@keyframes ping-slow {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(95, 115, 74, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 14px rgba(95, 115, 74, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(95, 115, 74, 0);
+  }
+}
+
+.hotspot-pulse {
+  animation: ping-slow 2.4s infinite ease-in-out;
+}
+
+/* AI Shimmer Gradient (Woodland Moss -> Warm Wood -> Deep Pine) */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ai-shimmer {
+  background: linear-gradient(90deg, #5F734A 0%, #9C7148 50%, #3E543B 100%);
+  background-size: 200% auto;
+  animation: shimmer 3.5s infinite linear;
+}
+
+/* Range Input Accent */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #5F734A;
+  border: 2px solid #F6F0E1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(46, 62, 46, 0.35);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}

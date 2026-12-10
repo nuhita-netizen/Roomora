@@ -1,0 +1,69 @@
+SYSTEM ARCHITECTURE
+
+                     USER
+                      │
+                      ▼
+          ┌─────────────────────┐
+          │ React / React Native │
+          │       Frontend       │
+          └──────────┬──────────┘
+                     │
+                     ▼
+          ┌─────────────────────┐
+          │    Node.js API      │
+          │      Express        │
+          └──────────┬──────────┘
+                     │
+          ┌──────────┴──────────┐
+          │                     │
+          ▼                     ▼
+ ┌──────────────────┐   ┌───────────────────┐
+ │ Room Vision AI   │   │ User Preferences  │
+ │                  │   │                   │
+ │ YOLO / SAM       │   │ Theme             │
+ │ Object Detection│   │ Budget            │
+ │ Segmentation     │   │ Room Type         │
+ └────────┬─────────┘   └─────────┬─────────┘
+          │                       │
+          └───────────┬───────────┘
+                      ▼
+          ┌──────────────────────┐
+          │ AI Design Engine     │
+          │                      │
+          │ Image Editing        │
+          │ Inpainting           │
+          │ Furniture Placement  │
+          │ Style Control        │
+          └──────────┬───────────┘
+                     │
+                     ▼
+          ┌──────────────────────┐
+          │  Redesigned Image    │
+          └──────────┬───────────┘
+                     │
+                     ▼
+          ┌──────────────────────┐
+          │ Furniture Extraction │
+          │ & Specification      │
+          └──────────┬───────────┘
+                     │
+                     ▼
+          ┌──────────────────────┐
+          │ Indian Vendor Engine  │
+          │                      │
+          │ Product Search       │
+          │ Price Matching       │
+          │ Budget Optimization  │
+          │ Location / Delivery  │
+          └──────────┬───────────┘
+                     │
+                     ▼
+          ┌──────────────────────┐
+          │ FINAL DASHBOARD      │
+          │                      │
+          │ 🏠 AI Room           │
+          │ 🛋️ Furniture         │
+          │ 💰 Cost              │
+          │ 🏪 Vendors           │
+          │ 🔗 Buy / Visit       │
+          └──────────────────────┘
