@@ -9,33 +9,178 @@ const http = require('http');
 const { Server } = require('socket.io');
 
 const app = express();
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  'http://localhost:3000',
+  ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+  ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]
+    : []),
+  ...(process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
+    : []),
+]);
+
+function isOriginAllowed(origin) {
+  if (!origin) return true; // same-origin or server-to-server requests
+  if (allowedOrigins.has(origin)) return true;
+  if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) && process.env.VERCEL) {
+    return true;
+  }
+  return false;
+}
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (isOriginAllowed(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('CORS origin not allowed'));
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: '*',
+    origin: (origin, callback) => {
+      if (isOriginAllowed(origin)) return callback(null, true);
+      return callback(new Error('CORS origin not allowed'));
+    },
     methods: ['GET', 'POST']
   }
 });
 
 const port = process.env.PORT || 5000;
 
-app.use(cors());
-app.use(express.json());
+// Security headers for Express responses
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 
+app.use(cors(corsOptions));
+app.use(express.json({ limit: '12mb' }));
+
+// Lightweight IP rate limiter to prevent API / AI credit abuse
+function createRateLimiter({ windowMs, max }) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const now = Date.now();
+    const ip =
+      (req.headers['x-forwarded-for'] && String(req.headers['x-forwarded-for']).split(',')[0].trim()) ||
+      req.ip ||
+      'unknown';
+
+    const record = hits.get(ip);
+    if (!record || now > record.resetAt) {
+      hits.set(ip, { count: 1, resetAt: now + windowMs });
+    } else {
+      record.count += 1;
+      if (record.count > max) {
+        return res.status(429).json({ error: 'Too many requests. Please try again shortly.' });
+      }
+    }
+
+    // Periodic cleanup to keep memory bounded
+    if (hits.size > 1000) {
+      for (const [k, v] of hits.entries()) {
+        if (now > v.resetAt) hits.delete(k);
+      }
+    }
+    next();
+  };
+}
+
+const generalLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 120 });
+const expensiveActionLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 15 });
+app.use('/api', generalLimiter);
+
+const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
-
-let dbMode = 'pg';
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+const upload = multer({
+  storage,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10 MB max
+    files: 1,
+  },
+  fileFilter: (req, file, cb) => {
+    if (ALLOWED_IMAGE_MIMES.has(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only JPEG, PNG, and WEBP images are allowed.'));
+    }
+  },
 });
 
-pool.query('SELECT NOW()').then(() => {
-  console.log("PostgreSQL Connected!");
-}).catch(err => {
-  console.log("Failed to connect to PostgreSQL, falling back to In-Memory DB (Demo Mode).");
-  dbMode = 'memory';
-});
+function sanitizeText(val, maxLen = 400) {
+  if (typeof val !== 'string') return '';
+  return val.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, maxLen);
+}
+
+function parseRoomId(raw) {
+  if (!/^\d{1,9}$/.test(String(raw || ''))) return null;
+  const num = Number(raw);
+  return Number.isSafeInteger(num) && num > 0 ? num : null;
+}
+
+function isSafeImageInput(value) {
+  if (typeof value !== 'string' || value.length === 0) return false;
+
+  // Allow safe raster data URIs (capped at ~10MB base64)
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(value)) {
+    return value.length <= 14 * 1024 * 1024;
+  }
+
+  // Otherwise require HTTPS public URL and block SSRF / private IP targets
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '::1' ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^169\.254\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      /^0\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let dbMode = process.env.DATABASE_URL ? 'pg' : 'memory';
+const pool = process.env.DATABASE_URL
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+    })
+  : null;
+
+if (pool) {
+  pool.query('SELECT NOW()').then(() => {
+    console.log("PostgreSQL Connected!");
+  }).catch(err => {
+    console.log("Failed to connect to PostgreSQL, falling back to In-Memory DB (Demo Mode).");
+    dbMode = 'memory';
+  });
+} else {
+  console.log("DATABASE_URL not configured, running in In-Memory DB (Demo Mode).");
+}
 
 if (process.env.CLOUDINARY_API_KEY) {
   cloudinary.config({
@@ -52,11 +197,11 @@ if (process.env.FAL_KEY) {
 
 // Helper to ensure an image or base64 data URI is converted to an HTTPS URL for fal.ai
 async function ensureHttpsUrl(imageOrDataUri, folder = 'ai_rooms') {
-  if (!imageOrDataUri) return null;
-  if (imageOrDataUri.startsWith('http://') || imageOrDataUri.startsWith('https://')) {
+  if (!imageOrDataUri || !isSafeImageInput(imageOrDataUri)) return null;
+  if (imageOrDataUri.startsWith('https://')) {
     return imageOrDataUri;
   }
-  // If it's a data URI or local blob, upload to Cloudinary to provide a public URL
+  // If it's a verified image data URI, upload to Cloudinary to provide a public URL
   if (process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_KEY !== 'demo') {
     try {
       const uploadRes = await cloudinary.uploader.upload(imageOrDataUri, {
@@ -217,45 +362,86 @@ app.get('/api/sourcing', async (req, res) => {
 });
 
 app.post('/api/rooms', async (req, res) => {
-  const { user_id, name, theme, budget_estimate } = req.body;
-  if (dbMode === 'pg') {
-    const result = await pool.query('INSERT INTO rooms (user_id, name, theme, budget_estimate) VALUES ($1, $2, $3, $4) RETURNING *', [user_id, name, theme, budget_estimate]);
-    res.status(201).json(result.rows[0]);
-  } else {
-    const room = { id: ++idCounter, user_id, name, theme, budget_estimate };
-    memoryDb.rooms.push(room);
-    res.status(201).json(room);
+  try {
+    const user_id = Number.isInteger(Number(req.body.user_id)) ? Number(req.body.user_id) : 1;
+    const name = sanitizeText(req.body.name || 'My Room', 120);
+    const theme = sanitizeText(req.body.theme || 'Modern Indian Minimalist', 80);
+    const budget_estimate = Math.min(10000000, Math.max(10000, Number(req.body.budget_estimate) || 50000));
+
+    if (dbMode === 'pg' && pool) {
+      const result = await pool.query(
+        'INSERT INTO rooms (user_id, name, theme, budget_estimate) VALUES ($1, $2, $3, $4) RETURNING *',
+        [user_id, name, theme, budget_estimate]
+      );
+      res.status(201).json(result.rows[0]);
+    } else {
+      const room = { id: ++idCounter, user_id, name, theme, budget_estimate };
+      if (memoryDb.rooms.length > 200) memoryDb.rooms.shift();
+      memoryDb.rooms.push(room);
+      res.status(201).json(room);
+    }
+  } catch (err) {
+    console.error('Create room error:', err);
+    res.status(500).json({ error: 'Unable to create room.' });
   }
 });
 
 app.post('/api/rooms/:roomId/designs', async (req, res) => {
-  const { roomId } = req.params;
-  const { prompt_used, generated_image_url } = req.body;
-  
-  if (dbMode === 'pg') {
-    const versionRes = await pool.query('SELECT COALESCE(MAX(version_number), 0) + 1 AS next_version FROM designs WHERE room_id = $1', [roomId]);
-    const insertRes = await pool.query('INSERT INTO designs (room_id, prompt_used, generated_image_url, version_number) VALUES ($1, $2, $3, $4) RETURNING *', [roomId, prompt_used, generated_image_url, versionRes.rows[0].next_version]);
-    res.status(201).json(insertRes.rows[0]);
-  } else {
-    const designs = memoryDb.designs.filter(d => d.room_id == roomId);
-    const design = { id: ++idCounter, room_id: parseInt(roomId), prompt_used, generated_image_url, version_number: designs.length + 1 };
-    memoryDb.designs.push(design);
-    res.status(201).json(design);
+  try {
+    const roomId = parseRoomId(req.params.roomId);
+    if (!roomId) return res.status(400).json({ error: 'Invalid roomId.' });
+
+    const prompt_used = sanitizeText(req.body.prompt_used || '', 1500);
+    const generated_image_url = isSafeImageInput(req.body.generated_image_url)
+      ? req.body.generated_image_url
+      : null;
+    if (!generated_image_url) {
+      return res.status(400).json({ error: 'Invalid image URL.' });
+    }
+
+    if (dbMode === 'pg' && pool) {
+      const versionRes = await pool.query(
+        'SELECT COALESCE(MAX(version_number), 0) + 1 AS next_version FROM designs WHERE room_id = $1',
+        [roomId]
+      );
+      const insertRes = await pool.query(
+        'INSERT INTO designs (room_id, prompt_used, generated_image_url, version_number) VALUES ($1, $2, $3, $4) RETURNING *',
+        [roomId, prompt_used, generated_image_url, versionRes.rows[0].next_version]
+      );
+      res.status(201).json(insertRes.rows[0]);
+    } else {
+      const designs = memoryDb.designs.filter(d => d.room_id === roomId);
+      const design = { id: ++idCounter, room_id: roomId, prompt_used, generated_image_url, version_number: designs.length + 1 };
+      if (memoryDb.designs.length > 200) memoryDb.designs.shift();
+      memoryDb.designs.push(design);
+      res.status(201).json(design);
+    }
+  } catch (err) {
+    console.error('Save design error:', err);
+    res.status(500).json({ error: 'Unable to save design.' });
   }
 });
 
 app.get('/api/rooms/:roomId/designs', async (req, res) => {
-  const { roomId } = req.params;
-  if (dbMode === 'pg') {
-    const result = await pool.query('SELECT * FROM designs WHERE room_id = $1 ORDER BY version_number ASC', [roomId]);
-    res.json(result.rows);
-  } else {
-    res.json(memoryDb.designs.filter(d => d.room_id == roomId));
+  try {
+    const roomId = parseRoomId(req.params.roomId);
+    if (!roomId) return res.status(400).json({ error: 'Invalid roomId.' });
+
+    if (dbMode === 'pg' && pool) {
+      const result = await pool.query('SELECT * FROM designs WHERE room_id = $1 ORDER BY version_number ASC', [roomId]);
+      res.json(result.rows);
+    } else {
+      res.json(memoryDb.designs.filter(d => d.room_id === roomId));
+    }
+  } catch (err) {
+    console.error('Fetch designs error:', err);
+    res.status(500).json({ error: 'Unable to load designs.' });
   }
 });
 
-app.post('/api/rooms/:roomId/upload', upload.single('image'), async (req, res) => {
-  const { roomId } = req.params;
+app.post('/api/rooms/:roomId/upload', expensiveActionLimiter, upload.single('image'), async (req, res) => {
+  const roomId = parseRoomId(req.params.roomId);
+  if (!roomId) return res.status(400).json({ error: 'Invalid roomId.' });
   if (!req.file) return res.status(400).json({ error: 'No image' });
 
   io.to(`room_${roomId}`).emit('upload_status', { status: 'uploading' });
@@ -277,14 +463,15 @@ app.post('/api/rooms/:roomId/upload', upload.single('image'), async (req, res) =
   }
 
   let record;
-  if (dbMode === 'pg') {
+  if (dbMode === 'pg' && pool) {
     try {
       const insertRes = await pool.query('INSERT INTO upload_images (room_id, image_url, is_original) VALUES ($1, $2, $3) RETURNING *', [roomId, imageUrl, true]);
       record = insertRes.rows[0];
     } catch(e) { /* ignore pg error here, could happen if table missing */ }
   } 
   if (!record) {
-    record = { id: ++idCounter, room_id: parseInt(roomId), image_url: imageUrl, is_original: true };
+    record = { id: ++idCounter, room_id: roomId, image_url: imageUrl, is_original: true };
+    if (memoryDb.upload_images.length > 200) memoryDb.upload_images.shift();
     memoryDb.upload_images.push(record);
   }
   
@@ -292,24 +479,25 @@ app.post('/api/rooms/:roomId/upload', upload.single('image'), async (req, res) =
   res.status(201).json(record);
 });
 
-app.post('/api/rooms/:roomId/generate-design', async (req, res) => {
-  const { roomId } = req.params;
-  const {
-    userRequest,
-    currentPrompt,
-    theme,
-    roomType,
-    budget,
-    sourceImage,
-    maskImage,
-    mode = 'inpaint', // 'inpaint' | 'depth'
-    colours,
-    itemsToAdd,
-    itemsToRemove,
-    itemsToModify,
-    selectedItems = [],
-    depthStrength = 0.85
-  } = req.body;
+app.post('/api/rooms/:roomId/generate-design', expensiveActionLimiter, async (req, res) => {
+  const roomId = parseRoomId(req.params.roomId);
+  if (!roomId) return res.status(400).json({ error: 'Invalid roomId.' });
+
+  const userRequest = sanitizeText(req.body.userRequest || '', 400);
+  const theme = sanitizeText(req.body.theme || 'modern-indian-minimalist', 60);
+  const roomType = sanitizeText(req.body.roomType || 'Living Room', 60);
+  const budget = Math.min(10000000, Math.max(10000, Number(req.body.budget) || 50000));
+  const sourceImage = isSafeImageInput(req.body.sourceImage) ? req.body.sourceImage : null;
+  const maskImage = isSafeImageInput(req.body.maskImage) ? req.body.maskImage : null;
+  const mode = req.body.mode === 'depth' ? 'depth' : 'inpaint';
+  const colours = sanitizeText(req.body.colours || '', 200);
+  const itemsToAdd = sanitizeText(req.body.itemsToAdd || '', 400);
+  const itemsToRemove = sanitizeText(req.body.itemsToRemove || '', 400);
+  const itemsToModify = sanitizeText(req.body.itemsToModify || '', 400);
+  const selectedItems = Array.isArray(req.body.selectedItems)
+    ? req.body.selectedItems.slice(0, 12).map((item) => sanitizeText(String(item), 60)).filter(Boolean)
+    : [];
+  const depthStrength = Math.min(0.95, Math.max(0.5, Number(req.body.depthStrength) || 0.85));
 
   try {
     io.to(`room_${roomId}`).emit('generation_status', {
@@ -458,7 +646,7 @@ app.post('/api/rooms/:roomId/generate-design', async (req, res) => {
         io.to(`room_${roomId}`).emit('generation_status', {
           status: 'fal_fallback',
           progress: 85,
-          message: `fal.ai: ${falErr.message || 'Exhausted credits or API notice. Using architecture-preserved synthesis.'}`
+          message: 'AI provider unavailable. Using architecture-preserved synthesis.'
         });
       }
     } else {
@@ -484,7 +672,7 @@ app.post('/api/rooms/:roomId/generate-design', async (req, res) => {
     }
 
     let designRecord;
-    if (dbMode === 'pg') {
+    if (dbMode === 'pg' && pool) {
       try {
         const versionRes = await pool.query('SELECT COALESCE(MAX(version_number), 0) + 1 AS next_version FROM designs WHERE room_id = $1', [roomId]);
         const insertRes = await pool.query(
@@ -495,10 +683,10 @@ app.post('/api/rooms/:roomId/generate-design', async (req, res) => {
       } catch(e) {}
     }
     if (!designRecord) {
-      const designs = memoryDb.designs.filter(d => d.room_id == roomId);
+      const designs = memoryDb.designs.filter(d => d.room_id === roomId);
       designRecord = {
         id: ++idCounter,
-        room_id: parseInt(roomId),
+        room_id: roomId,
         prompt_used: synthesizedPrompt,
         structure_prompt: structurePrompt,
         generated_image_url,
@@ -506,6 +694,7 @@ app.post('/api/rooms/:roomId/generate-design', async (req, res) => {
         provider: usedProvider,
         version_number: designs.length + 1
       };
+      if (memoryDb.designs.length > 200) memoryDb.designs.shift();
       memoryDb.designs.push(designRecord);
     }
 
@@ -519,10 +708,26 @@ app.post('/api/rooms/:roomId/generate-design', async (req, res) => {
   } catch (error) {
     console.error("Generation handler failed:", error);
     io.to(`room_${roomId}`).emit('generation_status', { status: 'error', progress: 0 });
-    res.status(500).json({ error: error.message || 'Failed' });
+    res.status(500).json({ error: 'Design generation failed. Please try again.' });
   }
 });
 
-server.listen(port, () => {
-  console.log(`Backend server running on http://localhost:${port}`);
+// Centralized error handler (prevents stack/internal details from leaking)
+app.use((err, req, res, _next) => {
+  if (err && err.message === 'CORS origin not allowed') {
+    return res.status(403).json({ error: 'Origin not allowed.' });
+  }
+  if (err && (err.code === 'LIMIT_FILE_SIZE' || err.message.includes('Only JPEG, PNG, and WEBP'))) {
+    return res.status(400).json({ error: err.message });
+  }
+  console.error('Unhandled server error:', err);
+  res.status(500).json({ error: 'Internal server error.' });
 });
+
+if (!process.env.VERCEL && require.main === module) {
+  server.listen(port, () => {
+    console.log(`Backend server running on http://localhost:${port}`);
+  });
+}
+
+module.exports = app;

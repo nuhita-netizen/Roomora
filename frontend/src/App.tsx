@@ -32,6 +32,8 @@ import type {
   DesignNote
 } from './types';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 interface ChecklistItem {
   id: string;
   text: string;
@@ -154,7 +156,7 @@ export default function App() {
     const updatedLocal = getSourcedProductsForThemeAndBudget(themeId, budget);
     setSourcedProducts(updatedLocal);
 
-    fetch(`http://localhost:5000/api/sourcing?theme=${encodeURIComponent(themeId)}&budget=${budget}`)
+    fetch(`${API_BASE}/api/sourcing?theme=${encodeURIComponent(themeId)}&budget=${budget}`)
       .then((res) => res.json())
       .then((data: any[]) => {
         if (Array.isArray(data) && data.length > 0) {
@@ -309,7 +311,7 @@ export default function App() {
       THEME_ROOM_PREVIEWS[selectedDemoId]?.[selectedThemeId] || generatedImage;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/rooms/1/generate-design`, {
+      const res = await fetch(`${API_BASE}/api/rooms/1/generate-design`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
